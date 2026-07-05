@@ -1,7 +1,15 @@
 ---
-- name: Phase 1.5 DevOps Sandbox Verification
+- name: Phase 1.5 Environment Automation
   hosts: localhost
+  become: yes
   tasks:
-    - name: Print a welcome message
-      ansible.builtin.debug:
-        msg: "Mabuhay! Ansible is running perfectly inside your Phase 1.5 Sandbox."
+    - name: Ensure latest package lists are updated
+      apt:
+        update_cache: yes
+
+    - name: Install favorite DevOps utilities
+      apt:
+        name:
+          - tree
+          - htop
+        state: present
